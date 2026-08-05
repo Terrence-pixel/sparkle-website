@@ -1,0 +1,8 @@
+{
+  "name": "sparkle-api",
+  "private": true,
+  "description": "Serverless functions for the Sparkle Launch Challenge. No frontend framework — these deploy alongside the static site's /api folder.",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}
