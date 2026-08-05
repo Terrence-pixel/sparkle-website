@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sparkle — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --black:#0D0D0D; --white:#FFFFFF; --gold:#D4AF37; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--black); color:var(--white); font-family:'Manrope',sans-serif; font-weight:300; line-height:1.6; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-family:'Bodoni Moda',serif; font-weight:500; font-size:1.6rem; margin:0 0 0.25rem; }
+    .sub { color: rgba(255,255,255,0.5); font-size:0.85rem; margin:0 0 2rem; }
+    .gate { max-width: 340px; margin: 4rem auto; text-align:center; }
+    .gate input { width:100%; padding:0.85rem 1rem; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.05); color:var(--white); font-family:'Manrope',sans-serif; margin-bottom:1rem; }
+    button { font-family:'Manrope',sans-serif; font-weight:600; font-size:0.8rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--black); background:var(--gold); border:none; border-radius:999px; padding:0.85rem 1.75rem; cursor:pointer; }
+    button:disabled { opacity:0.5; cursor:not-allowed; }
+    button.secondary { background:transparent; color:var(--gold); border:1px solid var(--gold); }
+    .card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:1.5rem; margin-bottom:1.5rem; }
+    .stat { font-family:'Bodoni Moda',serif; font-size:2.2rem; color:var(--gold); margin:0; }
+    .stat-label { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,255,255,0.5); margin:0 0 0.5rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+    th, td { text-align:left; padding:0.6rem 0.5rem; border-bottom:1px solid rgba(255,255,255,0.08); }
+    th { color:rgba(255,255,255,0.5); font-weight:600; text-transform:uppercase; font-size:0.68rem; letter-spacing:0.05em; }
+    .winner { color: var(--gold); }
+    .field { display:block; margin-bottom:1rem; }
+    .field span { display:block; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.5); margin-bottom:0.4rem; }
+    .field input { width:100%; padding:0.75rem 0.9rem; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.05); color:var(--white); font-family:'Manrope',sans-serif; }
+    .msg { font-size:0.85rem; margin-top:1rem; }
+    .msg.error { color:#E8A87C; }
+    .msg.ok { color:var(--gold); }
+    .hidden { display:none; }
+    .warn-box { background: rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.3); border-radius:8px; padding:1rem 1.25rem; font-size:0.82rem; margin-bottom:1.25rem; }
+  </style>
+</head>
+<body>
+
+  <div class="gate" id="gate">
+    <h1>Sparkle Admin</h1>
+    <p class="sub">Internal only</p>
+    <label class="field">
+      <span>Admin key</span>
+      <input type="password" id="adminSecret" placeholder="Enter admin key">
+    </label>
+    <button id="unlockBtn">Unlock</button>
+    <p class="msg error hidden" id="gateError">Incorrect key.</p>
+  </div>
+
+  <div class="wrap hidden" id="dashboard">
+    <h1>Sparkle — Launch Challenge Admin</h1>
+    <p class="sub">Registrations and draw management</p>
+
+    <div class="card">
+      <p class="stat-label">Total registrations</p>
+      <p class="stat" id="statCount">—</p>
+    </div>
+
+    <div class="card" id="drawCard">
+      <p class="stat-label">Draw</p>
+      <div id="drawPending">
+        <div class="warn-box">
+          The seed should be something public and announced live — e.g. a number read aloud at the event, or a publicly verifiable value neither Sparkle nor any participant could have predicted in advance. Publish your chosen method before running this.
+        </div>
+        <label class="field">
+          <span>Public seed</span>
+          <input type="text" id="seedInput" placeholder="e.g. the value announced live at the event">
+        </label>
+        <label class="field">
+          <span>Number of winners</span>
+          <input type="number" id="winnerCountInput" value="100">
+        </label>
+        <button id="runDrawBtn">Run the Draw</button>
+        <p class="msg hidden" id="drawMsg"></p>
+      </div>
+      <div id="drawDone" class="hidden">
+        <p class="msg ok" id="drawDoneMsg"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="stat-label">Entries</p>
+      <table id="regTable">
+        <thead>
+          <tr><th>Entry #</th><th>Name</th><th>Phone</th><th>Status</th></tr>
+        </thead>
+        <tbody id="regTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
+   
