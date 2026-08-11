@@ -32,14 +32,23 @@ module.exports = async (req, res) => {
   }
 
   const { data, error } = await supabase
-    .from('serials')
-    .select('status')
-    .eq('code', code)
-    .single();
+  .from('serials')
+  .select('status')
+  .eq('code', code)
+  .single();
 
-  if (error || !data) {
-    return res.status(200).json({ status: 'invalid' });
-  }
+if (error) {
+  console.error('validate-serial Supabase error:', error);
+  return res.status(500).json({
+    status: 'error',
+    message: error.message,
+    code: error.code
+  });
+}
+
+if (!data) {
+  return res.status(200).json({ status: 'invalid' });
+}
 
   // 'unused' or 'used'
   return res.status(200).json({ status: data.status });
