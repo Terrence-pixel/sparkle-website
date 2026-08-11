@@ -37,16 +37,7 @@ module.exports = async (req, res) => {
   .eq('code', code)
   .single();
 
-if (error) {
-  console.error('validate-serial Supabase error:', error);
-  return res.status(500).json({
-    status: 'error',
-    message: error.message,
-    code: error.code
-  });
-}
-
-if (!data) {
+if (error || !data) {
   return res.status(200).json({ status: 'invalid' });
 }
 
